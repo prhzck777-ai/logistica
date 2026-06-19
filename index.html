@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Otimizador de Encaixes SENAI</title>
+ <style>
+ body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+ .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+ h2 { color: #0056b3; margin-top: 0; }
+ label { display: block; margin: 10px 0 5px; font-weight: bold; }
+ select, input, button { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+ button { background-color: #28a745; color: white; border: none; font-size: 16px; cursor: pointer; font-weight: bold; }
+ button:hover { background-color: #218838; }
+ .resultado { background: #e9ecef; padding: 15px; border-left: 5px solid #0056b3; border-radius: 4px; display: none; }
+ .resultado p { margin: 5px 0; font-size: 15px; }
+ .destaque { font-weight: bold; color: #d9534f; }
+ </style>
+</head>
+<body>
+ 
+<div class="container">
+ <h2>Calculadora de Encaixe Estrutural</h2>
+ <p><small>Foco: Marcenaria Tradicional (Madeira Maciça)</small></p>
+ 
+ <label for="madeira">Tipo de Madeira:</label>
+ <select id="madeira">
+ <option value="pinus">Pinus</option>
+ <option value="eucalipto">Eucalipto</option>
+ <option value="cedro">Cedro Rosa</option>
+ </select>
+ 
+ <label for="largura">Largura da Peça da Espiga (mm):</label>
+ <input type="number" id="largura" placeholder="Ex: 80" value="60">
+ 
+ <label for="profundidade">Profundidade Desejada da Fura (mm):</label>
+ <input type="number" id="profundidade" placeholder="Ex: 40" value="30">
+ 
+ <label for="variacaoAr">Variação de Umidade do Ar Estimada (%):</label>
+ <input type="number" id="variacaoAr" placeholder="Ex: 5" value="6">
+ 
+ <button onclick="calcularEncaixe()">Otimizar Encaixe</button>
+ 
+ <div id="resultado" class="resultado">
+ <h3>Medidas Otimizadas para Oficina:</h3>
+ <p>Largura Nominal da Espiga: <span id="resLargura"></span> mm</p>
+ <p>Profundidade Real da Fura: <span id="resProfundidade"></span> mm</p>
+ <p class="destaque">Folga de Expansão (Fundo da Fura): <span id="resFolga"></span> mm</p>
+ <p><small>*A folga evita que a madeira rache a fura em períodos de alta umidade do ar.</small></p>
+ </div>
+</div>
+ 
+<script>
+ const bancoMadeiras = {
+ "pinus": { ct: 0.07 },
+ "eucalipto": { ct: 0.11 },
+ "cedro": { ct: 0.05 }
+ };
+ 
+ function calcularEncaixe() {
+ const madeira = document.getElementById("madeira").value;
+ const largura = parseFloat(document.getElementById("largura").value);
+ const profundidade = parseFloat(document.getElementById("profundidade").value);
+ const variacaoAr = parseFloat(document.getElementById("variacaoAr").value);
+ 
+ if (!largura || !profundidade || !variacaoAr) {
+ alert("Por favor, preencha todos os campos com valores válidos.");
+ return;
+ }
+ 
+ const ct = bancoMadeiras[madeira].ct;
+ const expansao = (largura * ct * variacaoAr) / 100;
+ const folga = Math.max(0.5, expansao * 0.5);
+ 
+ document.getElementById("resLargura").textContent = largura.toFixed(1);
+ document.getElementById("resProfundidade").textContent = profundidade.toFixed(1);
+ document.getElementById("resFolga").textContent = folga.toFixed(2);
+ 
+ document.getElementById("resultado").style.display = "block";
+ }
+</script>
+</body>
+</html>
